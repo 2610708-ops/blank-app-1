@@ -1,0 +1,28 @@
+import streamlit as st
+
+# 앱 제목 설정
+st.title("🔢 신나는 구구단 앱")
+st.write("파이썬 코드를 웹 앱으로 시각화한 구구단입니다.")
+
+# 1. 탭 기능으로 단별로 깔끔하게 분리하기
+st.header("✨ 탭으로 나누어 보기")
+tabs = st.tabs([f"{i}단" for i in range(2, 10)])
+
+for i in range(2, 10):
+    with tabs[i-2]:  # 각 단에 맞는 탭 선택
+        st.subheader(f"🔗 {i}단 출력")
+        for j in range(1, 20):  # 요청하신 1~19까지 곱하기
+            st.text(f"{i} x {j} = {i * j}")
+
+---
+
+# 2. 한눈에 모든 단을 격자(Grid) 형태로 보기
+st.header("📊 한눈에 모아보기")
+cols = st.columns(4)  # 4열로 나누기
+
+for i in range(2, 10):
+    col_index = (i - 2) % 4  # 열 위치 계산
+    with cols[col_index]:
+        st.markdown(f"### 📍 {i}단")
+        for j in range(1, 20):
+            st.text(f"{i} x {j} = {i * j}")
